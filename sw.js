@@ -1,4 +1,4 @@
-const CACHE_NAME = 'board98-tracker-v2';
+const CACHE_NAME = 'board98-tracker-v2.1';
 const ASSETS = [
   './',
   './index.html',

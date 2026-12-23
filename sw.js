@@ -1,10 +1,12 @@
-const CACHE_NAME = 'board98-tracker-v1.1';
+const CACHE_NAME = 'board98-tracker-v2';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
   './script.js',
-  './manifest.json'
+  './manifest.json',
+  './icon-192.png',
+  './icon-512.png'
 ];
 
 self.addEventListener('install', (e) => {

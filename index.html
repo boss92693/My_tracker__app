@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>Board 98+ Tracker • CBSE Class 10</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div>
+        <div class="brand-row">
+          <span class="badge-98">TARGET 98%+</span>
+          <span class="offline-pill">● Offline</span>
+        </div>
+        <h1>CBSE 10th Board Tracker</h1>
+      </div>
+      <div class="countdown-box" id="countdownBox">
+        <div class="cd-num" id="cdDays">--</div>
+        <div class="cd-lbl">DAYS LEFT</div>
+      </div>
+    </header>
+
+    <!-- Main Scroll Area -->
+    <main class="content" id="mainContent">
+      <!-- DASHBOARD TAB -->
+      <section class="tab-panel active" id="tab-dashboard">
+        <div class="hero-card">
+          <div class="hero-left">
+            <p class="hero-sub">Overall Syllabus Mastery</p>
+            <h2 class="hero-pct" id="overallPct">0%</h2>
+            <p class="hero-meta" id="overallMeta">0 / 0 chapters mastered</p>
+            <div class="progress-track">
+              <div class="progress-fill" id="overallBar" style="width:0%"></div>
+            </div>
+          </div>
+          <div class="hero-ring" id="overallRing">
+            <div class="ring-inner">
+              <span id="streakNum">0</span>
+              <small>🔥 Streak</small>
+            </div>
+          </div>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <span class="stat-label">Today's Goals</span>
+            <strong class="stat-val" id="dashGoalStat">0/0</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Study Time</span>
+            <strong class="stat-val" id="dashTimeStat">0m</strong>
+          </div>
+          <div class="stat-card">
+            <span class="stat-label">Mock Avg</span>
+            <strong class="stat-val" id="dashMockStat">--%</strong>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Subject Progress</h3>
+            <span class="muted">Tap to open</span>
+          </div>
+          <div id="subjectOverviewList" class="subject-mini-list"></div>
+        </div>
+
+        <div class="card quote-card">
+          <p class="quote-text" id="dailyQuote">"Consistency beats intensity when your target is 98%+."</p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Board Exam Schedule (2027)</h3>
+          </div>
+          <div class="exam-list">
+            <div class="exam-item"><span>Mathematics</span><strong>17 Feb 2027</strong></div>
+            <div class="exam-item"><span>Science</span><strong>22 Feb 2027</strong></div>
+            <div class="exam-item"><span>English (L &amp; L)</span><strong>26 Feb 2027</strong></div>
+            <div class="exam-item"><span>Hindi (Course B)</span><strong>03 Mar 2027</strong></div>
+            <div class="exam-item"><span>Social Science</span><strong>08 Mar 2027</strong></div>
+            <div class="exam-item"><span>IT (402)</span><strong>Check Admit Card</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SYLLABUS TAB -->
+      <section class="tab-panel" id="tab-syllabus">
+        <div class="subject-pills" id="subjectPills"></div>
+        <div class="card syllabus-summary-card">
+          <div class="card-head">
+            <h3 id="activeSubjectTitle">Subject</h3>
+            <span class="badge-pct" id="activeSubjectPct">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="activeSubjectBar" style="width:0%"></div>
+          </div>
+          <p class="tiny-note">Check steps for 98%+ mastery: <b>Learn → NCERT → PYQ/Sample → Revision</b></p>
+        </div>
+        <div class="search-wrap">
+          <input type="text" id="chapterSearch" placeholder="Search chapter or book..." />
+        </div>
+        <div id="chapterList" class="chapter-list"></div>
+      </section>
+
+      <!-- DAILY GOALS TAB -->
+      <section class="tab-panel" id="tab-goals">
+        <div class="card">
+          <div class="card-head">
+            <h3>Set Daily Goal</h3>
+            <span class="muted" id="todayDateLabel"></span>
+          </div>
+          <div class="goal-form">
+            <input type="text" id="goalInput" placeholder="e.g. Maths Trigonometry 20 PYQs..." />
+            <div class="goal-row">
+              <select id="goalSubject">
+                <option value="Maths">Maths</option>
+                <option value="Science">Science</option>
+                <option value="SST">Social Science</option>
+                <option value="English">English (L&amp;L)</option>
+                <option value="Hindi">Hindi Course B</option>
+                <option value="IT">IT (402)</option>
+              </select>
+              <select id="goalPriority">
+                <option value="High">🔥 High</option>
+                <option value="Medium">⚡ Medium</option>
+                <option value="Low">📌 Low</option>
+              </select>
+              <button class="btn-primary" id="addGoalBtn">+ Add</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Today's Mission</h3>
+            <span class="badge-pct" id="goalsPctBadge">0%</span>
+          </div>
+          <div class="progress-track" style="margin-bottom:12px;">
+            <div class="progress-fill" id="goalsBar" style="width:0%"></div>
+          </div>
+          <div id="goalsList" class="goals-list"></div>
+        </div>
+      </section>
+
+      <!-- FOCUS & MOCKS TAB -->
+      <section class="tab-panel" id="tab-focus">
+        <div class="card timer-card">
+          <div class="card-head">
+            <h3>Focus Timer (Pomodoro)</h3>
+            <select id="timerMode" class="mini-select">
+              <option value="25">25 min</option>
+              <option value="45">45 min</option>
+              <option value="60">60 min</option>
+              <option value="15">15 min</option>
+            </select>
+          </div>
+          <div class="timer-display" id="timerDisplay">25:00</div>
+          <div class="timer-controls">
+            <button class="btn-primary" id="timerStartBtn">Start</button>
+            <button class="btn-secondary" id="timerPauseBtn">Pause</button>
+            <button class="btn-ghost" id="timerResetBtn">Reset</button>
+          </div>
+          <p class="tiny-note center">Today's focus logged: <b id="focusTotalLabel">0 minutes</b></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Mock Test &amp; Pre-Board Scores</h3>
+          </div>
+          <div class="goal-form">
+            <div class="goal-row">
+              <select id="mockSubject">
+                <option value="Maths">Maths</option>
+                <option value="Science">Science</option>
+                <option value="SST">Social Science</option>
+                <option value="English">English (L&amp;L)</option>
+                <option value="Hindi">Hindi Course B</option>
+                <option value="IT">IT (402)</option>
+              </select>
+              <input type="number" id="mockScored" placeholder="Scored" min="0" max="100" />
+              <input type="number" id="mockTotal" placeholder="Out of" value="80" min="1" max="100" />
+            </div>
+            <div class="goal-row">
+              <input type="text" id="mockNote" placeholder="Test name (e.g. Sample Paper 1)" />
+              <button class="btn-primary" id="addMockBtn">Save</button>
+            </div>
+          </div>
+          <div id="mockList" class="mock-list" style="margin-top:12px;"></div>
+        </div>
+      </section>
+
+      <!-- BACKUP / SETTINGS TAB -->
+      <section class="tab-panel" id="tab-backup">
+        <div class="card">
+          <div class="card-head">
+            <h3>Offline JSON Backup &amp; Restore</h3>
+          </div>
+          <p class="muted-p">Saara data aapke phone ke browser me 100% offline save hota hai. Safety ke liye regular JSON backup download karke rakh sakte ho.</p>
+          <div class="btn-stack">
+            <button class="btn-primary" id="exportJsonBtn">⬇ Export Backup (.json)</button>
+            <label class="btn-secondary file-label">
+              ⬆ Import Backup (.json)
+              <input type="file" id="importJsonInput" accept="application/json" hidden />
+            </label>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h3>Exam Date Settings</h3>
+          </div>
+          <div class="goal-row">
+            <input type="date" id="examDateInput" value="2027-02-17" />
+            <button class="btn-secondary" id="saveDateBtn">Update</button>
+          </div>
+        </div>
+
+        <div class="card danger-card">
+          <div class="card-head">
+            <h3>Reset App Data</h3>
+          </div>
+          <p class="muted-p">Sirf tab dabaye jab sab progress zero se start karni ho.</p>
+          <button class="btn-danger" id="resetAllBtn">Reset Everything</button>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" data-tab="dashboard">
+        <span class="nav-icon">🏠</span>
+        <span>Home</span>
+      </button>
+      <button class="nav-btn" data-tab="syllabus">
+        <span class="nav-icon">📚</span>
+        <span>Syllabus</span>
+      </button>
+      <button class="nav-btn" data-tab="goals">
+        <span class="nav-icon">🎯</span>
+        <span>Goals</span>
+      </button>
+      <button class="nav-btn" data-tab="focus">
+        <span class="nav-icon">⏱️</span>
+        <span>Focus</span>
+      </button>
+      <button class="nav-btn" data-tab="backup">
+        <span class="nav-icon">💾</span>
+        <span>Backup</span>
+      </button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
